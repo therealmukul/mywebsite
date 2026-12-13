@@ -1,0 +1,60 @@
+# Builds the site and syncs it to Hostinger over FTPS whenever main changes.
+# This is what lets an agent publish a blurb from anywhere: commit to main,
+# and this workflow puts it live.
+#
+# Required repository secrets (Settings → Secrets and variables → Actions):
+#   FTP_HOST, FTP_USER, FTP_PASS
+# Optional: FTP_PORT (default 21),
+#           FTP_REMOTE_DIR (default domains/mukulsurajiwale.com/public_html)
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Write deploy credentials
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+          FTP_PORT: ${{ secrets.FTP_PORT || '21' }}
+          FTP_REMOTE_DIR: ${{ secrets.FTP_REMOTE_DIR || 'domains/mukulsurajiwale.com/public_html' }}
+        run: |
+          umask 077
+          {
+            printf 'FTP_HOST=%q\n' "$FTP_HOST"
+            printf 'FTP_USER=%q\n' "$FTP_USER"
+            printf 'FTP_PASS=%q\n' "$FTP_PASS"
+            printf 'FTP_PORT=%q\n' "$FTP_PORT"
+            printf 'FTP_REMOTE_DIR=%q\n' "$FTP_REMOTE_DIR"
+          } > .env.deploy
+
+      - name: Build and deploy
+        run: npm run deploy
+
+      - name: Remove credentials
+        if: always()
+        run: rm -f .env.deploy

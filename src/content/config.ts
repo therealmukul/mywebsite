@@ -22,4 +22,14 @@ const work = defineCollection({
   }),
 });
 
-export const collections = { blog, work };
+// Short-form thoughts: no title, just a timestamp and a few sentences.
+const blurbs = defineCollection({
+  type: "content",
+  schema: z.object({
+    date: z.coerce.date(),
+    tags: z.array(z.string()).optional(),
+    draft: z.boolean().optional(),
+  }),
+});
+
+export const collections = { blog, work, blurbs };
