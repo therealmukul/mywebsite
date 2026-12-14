@@ -4,6 +4,7 @@ export const SITE: Site = {
   NAME: "Mukul Surajiwale",
   EMAIL: "mukul.surajiwale@gmail.com",
   NUM_POSTS_ON_HOMEPAGE: 3,
+  NUM_BLURBS_ON_HOMEPAGE: 3,
   NUM_WORKS_ON_HOMEPAGE: 4,
   NUM_PROJECTS_ON_HOMEPAGE: 3,
 };
@@ -16,6 +17,11 @@ export const HOME: Metadata = {
 export const BLOG: Metadata = {
   TITLE: "Writing",
   DESCRIPTION: "A collection of articles and publications.",
+};
+
+export const BLURBS: Metadata = {
+  TITLE: "Blurbs",
+  DESCRIPTION: "Small thoughts worth sharing that aren't full pieces of writing.",
 };
 
 export const WORK: Metadata = {

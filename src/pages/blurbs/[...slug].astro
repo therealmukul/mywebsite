@@ -1,0 +1,26 @@
+---
+import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
+import BackToPrev from "@components/BackToPrev.astro";
+import BlurbCard from "@components/BlurbCard.astro";
+import { getBlurbs, blurbExcerpt, formatBlurbDate, type Blurb } from "@lib/blurbs";
+
+export async function getStaticPaths() {
+  const blurbs = await getBlurbs();
+  return blurbs.map((blurb) => ({ params: { slug: blurb.slug }, props: blurb }));
+}
+type Props = Blurb;
+
+const blurb = Astro.props;
+---
+
+<PageLayout title={`Blurb — ${formatBlurbDate(blurb.data.date)}`} description={blurbExcerpt(blurb.body)}>
+  <Container>
+    <div class="animate">
+      <BackToPrev href="/blurbs">Back to blurbs</BackToPrev>
+    </div>
+    <div class="animate my-10">
+      <BlurbCard blurb={blurb} link={false} />
+    </div>
+  </Container>
+</PageLayout>
