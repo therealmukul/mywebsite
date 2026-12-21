@@ -2,6 +2,8 @@
 
 Share `/pacific-65/` directly. The homepage omits the game, and both the landing page and playable build use `noindex` and stay out of the sitemap. Anyone with the link can open it without signing in. The Bixby Creek Bridge image and social preview image are in `public/pacific-65/media/`.
 
+**Start drive** uses `/pacific-65/play/?view=cockpit&radio=side-by-side` to start in Carmel at sunset with the Driver camera and 96.5 FM on. The game protects any existing checkpoint. Use **Pause → Main menu** to continue a saved drive or choose a different starting point.
+
 ## Local preview
 
 With both repositories checked out side by side and dependencies installed in each, run `npm run preview:pacific` in this repository. It checks and builds Astro, runs the game's `build:site`, copies the playable build into `dist/pacific-65/play/`, and serves the combined site on loopback. Set `PACIFIC_65_DIR` if the game lives elsewhere. No FTP credentials are used. For a faster repeat preview of the current build use `npm run preview`.
