@@ -6,6 +6,8 @@
     "dev": "astro dev",
     "dev:network": "astro dev --host",
     "build": "astro check && astro build && node scripts/clean-orphan-assets.mjs",
+    "build:pacific": "npm run build && node scripts/pacific.mjs",
+    "preview:pacific": "npm run build:pacific && astro preview --host 127.0.0.1",
     "preview": "astro preview",
     "preview:network": "astro preview --host",
     "astro": "astro",

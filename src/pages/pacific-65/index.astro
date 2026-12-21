@@ -1,0 +1,308 @@
+---
+import PostHog from "@components/posthog.astro";
+import "@fontsource/plus-jakarta-sans/latin-500.css";
+import "@fontsource/plus-jakarta-sans/latin-600.css";
+import "@fontsource/plus-jakarta-sans/latin-700.css";
+import "@fontsource/jetbrains-mono/latin-400.css";
+
+const base = "/pacific-65/media/";
+const title = "Pacific ’65 — Carmel to Big Sur";
+const description = "Drive a 1965 Mustang convertible down Highway 1 from Carmel to Big Sur. A free browser driving simulator by Mukul Surajiwale.";
+const url = new URL("/pacific-65/", Astro.site);
+const shots = [
+  { key: "bridge", title: "Bixby Creek Bridge", alt: "A cherry-red 1965 Mustang crossing Bixby Creek Bridge in the evening sun" },
+  { key: "headlands", title: "Big Sur Coast", alt: "The convertible on the clifftop road above the Pacific" },
+  { key: "hurricane", title: "Hurricane Point", alt: "The view over the Mustang’s hood at Hurricane Point" },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#151917" />
+    <link rel="icon" href="/favicon.png"/>
+    <title>{title} | Mukul Surajiwale</title>
+    <link rel="canonical" href={url} />
+    <meta name="robots" content="noindex,follow" />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(base+"pacific-65.jpg", url)} />
+    <meta property="og:image:alt" content={shots[0].alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <PostHog />
+  </head>
+  <body>
+    <main id="coast">
+      <picture id="scene">
+        <source media="(max-aspect-ratio: 6/5)" srcset={base+"portrait.webp"} />
+        <img id="panorama" src={base+"bridge.webp"} srcset={base+"bridge-small.webp 1280w, "+base+"bridge.webp 2560w"} sizes="100vw" fetchpriority="high" alt={shots[0].alt} />
+      </picture>
+      <header>
+        <a href="/" data-pacific="portfolio_clicked" class="byline">
+          <svg viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg>
+          Mukul Surajiwale
+        </a>
+        <nav aria-label="Game information">
+          <button id="controls" data-pacific="controls" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15.5h8"/></svg>
+            <span>Controls</span>
+          </button>
+          <button id="share" data-pacific="share_clicked" aria-label="Share Pacific ’65">
+            <svg viewBox="0 0 24 24"><path d="M5 10H3v10h18V10h-2M12 15V2m-5 5 5-5 5 5"/></svg>
+            <span>Share</span>
+          </button>
+        </nav>
+      </header>
+      <section class="intro" aria-label="Pacific ’65">
+        <div class="route">
+          <svg class="shield" viewBox="0 0 47 52" role="img" aria-label="California Highway 1">
+            <path d="M2 11Q23.5 -6 45 11L42 33Q39 42 23.5 50Q8 42 5 33Z" fill="#125942" stroke="#fff9e9" stroke-width="2"/>
+            <text x="23.5" y="17" font-size="6" font-weight="bold">CALIFORNIA</text>
+            <text x="23.5" y="39" font-size="25" font-weight="bold">1</text>
+          </svg>
+          Carmel <svg class="line" viewBox="0 0 52 12"><path d="M1 6h49m-5-5 5 5-5 5"/></svg> Big Sur
+        </div>
+        <h1>Pacific <em>’65</em></h1>
+        <p>I recreated 23.6 miles of California’s Highway 1.<br class="wide"/> Take the wheel of a 1965 Mustang convertible.</p>
+        <div class="actions">
+          <a class="play" href="/pacific-65/play/" data-pacific="play_clicked">
+            <svg viewBox="0 0 24 24"><path d="M6 4.2Q6 2 8 3l13 8q1.6 1 0 2L8 21q-2 1-2-1z" fill="currentColor" stroke="none"/></svg>
+            Play now
+          </a>
+          <button id="preview" data-pacific="trailer_opened" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24"><path d="M3 9h18v10q0 2-2 2H5q-2 0-2-2zM3 9 2 5l18-3 1 4zM7 4.4 10 8m3-4.7 3 3.8"/><path d="M10 12.5 15 15l-5 2.5z" fill="currentColor" stroke="none"/></svg>
+            Watch trailer
+          </button>
+        </div>
+      </section>
+      <footer>
+        <div class="location" aria-live="polite">
+          <svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.75"/></svg>
+          <span id="stop">{shots[0].title}</span>
+        </div>
+        <div class="photos" role="group" aria-label="In-game views">
+          {shots.map((shot,i)=>(
+            <button aria-label={shot.title} title={shot.title} data-shot={shot.key} data-alt={shot.alt} aria-pressed={i===0?"true":"false"}>
+              <img src={base+shot.key+"-thumb.webp"} width="106" height="64" alt="" />
+            </button>
+          ))}
+        </div>
+      </footer>
+    </main>
+    <dialog id="guide" aria-labelledby="guideTitle">
+      <button class="close" aria-label="Close controls">×</button>
+      <h2 id="guideTitle">Behind the wheel</h2>
+      <p>Use the arrow keys or WASD. On a phone, turn sideways and use the on-screen pedals and steering buttons.</p>
+      <dl>
+        {["Accelerate|W|↑","Brake or reverse|S|↓","Steer|A|D","Auto-drive|P","Change camera|C","Photo mode|X","Radio|J","Pause|Esc"].map(line=>{
+          const [label,...keys]=line.split('|');
+          return <div><dt>{label}</dt><dd>{keys.map(key=><kbd>{key}</kbd>)}</dd></div>
+        })}
+      </dl>
+    </dialog>
+    <dialog id="trailer" aria-label="Pacific ’65 gameplay trailer">
+      <button class="close" aria-label="Close trailer">×</button>
+      <video controls playsinline preload="none" aria-label="A 13-second drive down the coast with engine sounds and surf, no dialogue" data-src={base+"coast.mp4"}></video>
+      <div class="credits">Highway 1 · Road © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · <a href="https://freesound.org/people/noiseloop/sounds/455926/" target="_blank" rel="noopener">V8 recording</a> by noiseloop, edited under <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></div>
+    </dialog>
+    <div id="feedback" role="status"></div>
+    <script>
+      const byId = (id:string) => document.getElementById(id)!;
+      const trailer = byId("trailer") as HTMLDialogElement;
+      const guide = byId("guide") as HTMLDialogElement;
+      const video = document.querySelector("video")!;
+      byId("controls").onclick=()=>guide.showModal();
+      byId("preview").onclick=()=>{
+        trailer.showModal();
+        if(!video.src) video.src=video.dataset.src!;
+        video.currentTime=0;
+        video.play().catch(()=>{});
+      };
+      trailer.onclose=()=>video.pause();
+      for(const dialog of [trailer,guide]){
+        dialog.querySelector("button")!.onclick=()=>dialog.close();
+        dialog.onclick=(e)=>{
+          const box=dialog.getBoundingClientRect();
+          if(e.target===dialog && (e.clientX<box.left || e.clientX>box.right || e.clientY<box.top || e.clientY>box.bottom))dialog.close();
+        };
+      }
+      let timer:number;
+      const notice=(message:string)=>{
+        clearTimeout(timer);
+        byId("feedback").textContent=message;
+        timer=window.setTimeout(()=>byId("feedback").textContent="",2800);
+      };
+      byId("share").onclick=async()=>{
+        const url=location.origin+"/pacific-65/";
+        try {
+          if(navigator.share) return await navigator.share({ title: "Pacific ’65", url });
+          await navigator.clipboard.writeText(url);
+          notice("Link copied");
+        }catch(err){
+          if((err as Error).name!=="AbortError") window.prompt("Copy this link",url);
+        }
+      };
+      const buttons=Array.from(document.querySelectorAll<HTMLButtonElement>("[data-shot]"));
+      const photo=byId("panorama") as HTMLImageElement;
+      const portrait=document.querySelector("source")!;
+      const media="/pacific-65/media/";
+      let selection=0;
+      function select(index:number) {
+        selection=index;
+        const button=buttons[index];
+        const src=media+button.dataset.shot+".webp";
+        const next=new Image();
+        next.onload=()=>{
+          if(index!==selection)return;
+          portrait.srcset=index===0?media+"portrait.webp":src;
+          photo.removeAttribute("srcset");
+          photo.src=src;
+          photo.alt=button.dataset.alt!;
+          byId("coast").dataset.slide=String(index);
+          byId("stop").textContent=button.title;
+          buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+          if(!matchMedia("(prefers-reduced-motion: reduce)").matches)
+            photo.animate([{opacity:.55},{opacity:1}],{duration:450});
+        };
+        next.onerror=()=>notice("Couldn’t load this view");
+        next.src=src;
+      }
+      buttons.forEach((button,i)=>button.onclick=()=>select(i));
+      document.addEventListener("keydown",e=>{
+        if(trailer.open||guide.open||e.altKey||e.metaKey||e.ctrlKey)return;
+        const move=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;
+        if(move) {
+          select((selection+move+buttons.length)%buttons.length);
+          if(buttons.includes(document.activeElement as HTMLButtonElement))buttons[selection].focus();
+        }
+      });
+    </script>
+  </body>
+</html>
+<style>
+  :global(*) { box-sizing:border-box; }
+  :global(body) { margin:0; background:#101417; color:#fffaf1; font:500 16px "Plus Jakarta Sans",sans-serif; --sun:#ffc367; }
+  #coast { --gutter:clamp(28px,5.5vw,104px);position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;
+    min-height:100vh;min-height:100svh;overflow:hidden;
+    padding:max(30px,4.8vh,env(safe-area-inset-top)) var(--gutter) max(32px,5vh,env(safe-area-inset-bottom)); }
+  #scene,#panorama,#coast::after { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% 52%;z-index:-2; }
+  #coast::after { content:"";z-index:-1;background:linear-gradient(90deg,rgba(7,13,16,.76),rgba(6,12,15,.5) 32%,transparent 65%),
+    linear-gradient(180deg,rgba(11,14,18,.48),transparent 22%,transparent 65%,rgba(5,10,13,.86)); }
+  header,footer,nav,.actions,.route,.location,.photos,button,a,.byline,dl div,dd { display:flex;align-items:center; }
+  header,footer,dl div { justify-content:space-between; }
+  a,button{gap:10px;color:inherit;text-decoration:none;cursor:pointer;font:600 .93rem "Plus Jakarta Sans",sans-serif;
+    background:transparent;border:0;padding:0;min-height:44px;transition:background .18s, color .18s,transform .22s;}
+  a:focus-visible,button:focus-visible {outline:3px solid #fff;outline-offset:5px}
+  svg:not(.shield){width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+  .byline { gap:13px;font-size:1rem;letter-spacing:-.03em; }
+  .byline svg{transition:transform .2s;}
+  .byline:hover svg{transform:translateX(-4px)}
+  nav {gap:clamp(18px,2.4vw,40px);}
+  nav button {font-size:.9rem;text-shadow:0 1px 6px #0006;}
+  nav button svg{width:19px;height:19px}
+  #share {border:1px solid #fff6;border-radius:80px;padding:0 20px;background:#16192029;backdrop-filter:blur(12px)}
+  nav button:hover,#preview:hover,.byline:hover {color:var(--sun)}
+  #share:hover{background:#111b22a1}
+  .intro{margin:clamp(52px,8vh,130px) 0 clamp(50px,8vh,130px) 1.7vw;max-width:46vw;}
+  .route {font:400 clamp(.75rem,1vw,1rem) "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;gap:16px;}
+  .route .line {width:3.4em;stroke-width:1.4;color:var(--sun);}
+  .shield {height:clamp(40px,3.8vw,62px);font-family:Arial,sans-serif;letter-spacing:0;fill:white;text-anchor:middle;}
+  h1 {font:italic bold clamp(5rem,9.3vw,11.5rem)/1 Georgia,serif;letter-spacing:-.064em;margin:.16em 0 .2em -.036em;white-space:nowrap;text-shadow:0 .04em .25em #170c0722;}
+  h1 em{color:var(--sun);margin-left:-.045em;letter-spacing:-.07em;}
+  p {font-size:clamp(1rem,1.28vw,1.42rem);letter-spacing:-.013em;line-height:1.65;color:#fffaf2ed;margin:0;text-wrap:pretty;}
+  .intro p {max-width:min(100%,27em);text-shadow:0 1px 7px #0005}
+  .actions {margin-top:clamp(26px,4.2vh,52px);gap:clamp(24px,2.4vw,44px)}
+  .actions>* {font-size:1rem;font-weight:700;white-space:nowrap;}
+  .play {border-radius:80px;background:var(--sun);color:#171814;padding:0 33px;height:60px;justify-content:center;box-shadow:0 4px 16px #0e090820;}
+  .play:hover {background:#ffd694;transform:translateY(-2px)}
+  .play svg {width:18px;margin-left:-3px;}
+  #preview {font-weight:600;}
+  .location {gap:10px;font-size:.91rem;font-weight:500;color:#fffaf1df;letter-spacing:-.01em;}
+  .location svg {width:18px;color:var(--sun)}
+  .photos {gap:14px}
+  .photos button {border-radius:9px;opacity:.72;position:relative}
+  .photos button[aria-pressed=true]{outline:2px solid var(--sun);outline-offset:3px;opacity:1;}
+  .photos button:hover {opacity:1;transform:translateY(-2px)}
+  .photos img{border-radius:inherit;width:clamp(76px,7.2vw,128px);height:auto;object-fit:cover;border:1px solid #fff4;}
+  dialog{width:min(420px,92vw);background:#152026;color:#fffaf2;border:1px solid #fff3;border-radius:22px;padding:32px;max-height:92dvh;}
+  dialog::backdrop {background:#070a0dd1;backdrop-filter:blur(8px)}
+  h2 {font:italic bold 2rem/1.15 Georgia,serif;letter-spacing:-.05em;margin:0 26px 18px 0;}
+  dialog p{font-size:.92rem;color:#d3dbdc}
+  .close{position:absolute;right:12px;top:12px;background:#0b1219ba;border-radius:100%;width:44px;justify-content:center;font-size:24px;z-index:1;}
+  .close:hover{background:#111;color:var(--sun)}
+  dl {margin:20px 0 0}
+  dl div {border-top:1px solid #ffffff1c;padding:8px 0;font-size:.89rem;}
+  dd {margin:0;gap:6px;}
+  kbd{font:400 .85rem "JetBrains Mono",monospace;background:#ffffff10;border:1px solid #ffffff38;border-radius:5px;padding:4px 7px;color:var(--sun);min-width:28px;text-align:center}
+  #trailer{width:min(1040px,94vw);padding:0;background:#0b1014;}
+  video{display:block;background:black;aspect-ratio:16/9;width:100%;max-height:79dvh}
+  .credits{font-size:.78rem;padding:13px 18px;line-height:1.6;color:#c0c9cb}
+  .credits a{display:inline;text-decoration:underline;font:inherit;}
+  #feedback:not(:empty){position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:14px 24px;background:#faf4e9;color:#171b1a;border-radius:60px;box-shadow:0 6px 22px #0004;}
+  @media (max-aspect-ratio: 3/2) {
+    #panorama {object-position:84% 50%;}
+    .intro { margin-left:0; }
+    .wide{display:none}
+    .intro p { max-width:36vw; }
+    h1{font-size:9.5vw}
+  }
+  @media(max-width:900px){
+    .play{height:53px;padding:0 23px}
+    .actions>*{font-size:.92rem}
+    .route{gap:11px}
+  }
+  @media(max-aspect-ratio: 6/5), (max-width:700px) and (orientation:portrait) {
+    #coast {--gutter:6vw;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom));min-height:max(100svh,640px);}
+    #coast::after {background:linear-gradient(180deg,#091316d6, #10141694 35%,#121b1f11 65%,#0a1115de 97%)}
+    #panorama {object-position:51% 52%;height:69%;top:24%;mask-image:linear-gradient(transparent,#000 24%,#000 89%,transparent);}
+    #coast[data-slide="1"] #panorama {object-position:75% 50%;}
+    .intro{margin:clamp(25px,6vh,80px) 0 auto;max-width:none;}
+    .route{font-size:.69rem;gap:12px}
+    .shield{height:34px}
+    h1{font-size:min(17.5vw,11.5vh);margin-top:.16em;margin-bottom:.22em;}
+    .intro p{font-size:clamp(.92rem,3.8vw,1.18rem);max-width:26em;line-height:1.53}
+    .actions{margin-top:22px;gap:23px}
+    footer{flex-direction:column;gap:16px;margin-top:21vh;}
+    .photos{gap:14px}.photos img{width:73px;}
+    .location{font-size:.8rem;}
+  }
+  @media(max-aspect-ratio: 6/5) and (min-width:700px) {
+    .intro {margin-top:4vh;}
+    .intro p {max-width:30em;}
+    #panorama{height:75%;top:23%;}
+    footer{flex-direction:row;justify-content:space-between;margin-top:18vh;}
+  }
+  @media(max-aspect-ratio: 1/2) {
+    #panorama {height:62%;top:28%;}
+  }
+  @media(min-aspect-ratio: 21/10){
+    #panorama{object-position:75% 69%;}
+  }
+  @media(max-width:700px){
+    nav{gap:6px}
+    nav button, #share { border:1px solid #fff5;border-radius:50%;justify-content:center;width:44px;padding:0; }
+    nav span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+    .byline {font-size:.86rem;gap:7px;}
+    .actions{gap:18px;}
+    .play{padding:0 19px;}
+    .actions>*{font-size:.86rem;gap:7px;}
+  }
+  @media(max-height:590px) and (orientation:landscape) {
+    #coast{padding:12px 4vw 16px;min-height:max(360px,100svh);}
+    .intro{margin:7px 0;max-width:46vw;}
+    h1{font-size:min(9.6vw,18vh);}
+    .intro p{font-size:clamp(.76rem,2.9vh,1rem);line-height:1.4;max-width:44vw;}
+    .route{font-size:.65rem}.shield{height:28px}
+    .actions{margin-top:14px;gap:14px;}
+    .actions>*{height:44px;min-height:44px;font-size:.8rem;}
+    .photos img{width:62px}
+    .photos button{min-height:0;}
+    .location{font-size:.8rem}
+    .play{padding:0 14px;}
+  }
+  @media(prefers-reduced-motion: reduce) {a,button,svg{transition:none!important}}
+</style>

@@ -7,7 +7,13 @@ import rehypeKatex from "rehype-katex";
 
 export default defineConfig({
   site: "https://www.mukulsurajiwale.com",
-  integrations: [mdx(), sitemap(), tailwind()],
+  integrations: [
+    mdx(),
+    sitemap({
+      filter: (url) => !/^\/pacific-65(?:\/|$)/.test(new URL(url).pathname),
+    }),
+    tailwind(),
+  ],
   markdown: {
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeKatex],

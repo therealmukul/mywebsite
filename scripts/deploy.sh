@@ -6,6 +6,7 @@
 # Usage:  npm run deploy            (builds first, then syncs)
 #         npm run deploy:nobuild    (skips the build; syncs existing dist/)
 #
+# Website-only syncs must preserve the separate playable build.
 # Credentials are read from .env.deploy at the repo root (gitignored).
 
 set -euo pipefail
@@ -63,8 +64,10 @@ if [[ "${FORCE:-0}" == "1" ]]; then
   COMPARE=""
   echo "==> FORCE=1: re-uploading all files (no size shortcut)."
 fi
+# The game repo owns pacific-65/play/. Both passes must exclude it.
 echo "==> Syncing dist/ -> ${FTP_HOST}:${FTP_REMOTE_DIR} (FTPS)..."
 lftp -c "
+set cmd:fail-exit yes;
 set ftp:ssl-force true;
 set ftp:ssl-protect-data true;
 set ssl:verify-certificate no;
@@ -72,10 +75,12 @@ open -u '${FTP_USER}','${FTP_PASS}' -p ${FTP_PORT} '${FTP_HOST}';
 echo '-- pass 1: assets (size-delta + prune) --';
 mirror -R --delete ${COMPARE} --parallel=4 --verbose \
   --exclude-glob .DS_Store \
+  --exclude '^pacific-65/play(/|$)' \
   ./dist/ '/${FTP_REMOTE_DIR}/';
 echo '-- pass 2: refresh all HTML pages --';
 mirror -R --parallel=4 --verbose \
   -I '*.html' \
+  --exclude '^pacific-65/play(/|$)' \
   ./dist/ '/${FTP_REMOTE_DIR}/';
 bye
 "
