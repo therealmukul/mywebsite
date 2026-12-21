@@ -7,7 +7,7 @@ import "@fontsource/jetbrains-mono/latin-400.css";
 
 const base = "/pacific-65/media/";
 const title = "Pacific ’65 — Carmel to Big Sur";
-const description = "I recreated 23.6 miles of California's Highway 1. And now you can drive it in your browser in a 1965 Mustang.";
+const description = "I wanted to see how close I could get to recreating the drive from Carmel to Big Sur in a browser. So I spent a ridiculous amount of time rebuilding all 23.6 miles of California’s Highway 1 at 1:1 scale using real-world LiDAR data. Drive it at the same speed, and you’ll get there in about the same time. Yours to explore in a 1965 Mustang.";
 const url = new URL("/pacific-65/", Astro.site);
 const bridgeAlt = "A cherry-red 1965 Mustang crossing Bixby Creek Bridge in the evening sun";
 ---
@@ -174,8 +174,8 @@ const bridgeAlt = "A cherry-red 1965 Mustang crossing Bixby Creek Bridge in the 
     .route{gap:11px}
   }
   @media(max-aspect-ratio: 6/5), (max-width:700px) and (orientation:portrait) {
-    #coast {--gutter:6vw;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom));min-height:max(100svh,640px);}
-    #coast::after {background:linear-gradient(180deg,#091316d6, #10141694 35%,#121b1f11 65%,#0a1115de 97%)}
+    #coast {--gutter:6vw;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom));min-height:max(100svh,740px);}
+    #coast::after {background:linear-gradient(180deg,#091316d6, #101416ad 55%,#121b1f11 68%,#0a1115de 97%)}
     #panorama {object-position:51% 52%;height:69%;top:24%;mask-image:linear-gradient(transparent,#000 24%,#000 89%,transparent);}
     .intro{margin:clamp(25px,6vh,80px) 0 auto;max-width:none;}
     .route{font-size:.69rem;gap:12px}
