@@ -1,6 +1,6 @@
 # Pacific ’65
 
-Share `/pacific-65/` directly. The homepage omits the game, and both the landing page and playable build use `noindex` and stay out of the sitemap. Anyone with the link can open it without signing in. The photos and trailer are in `public/pacific-65/media/`. The trailer is loaded on demand. It uses game footage and the local surf, idle and edited V8 recordings. The credit and license links are in the trailer dialog.
+Share `/pacific-65/` directly. The homepage omits the game, and both the landing page and playable build use `noindex` and stay out of the sitemap. Anyone with the link can open it without signing in. The static Bixby Creek Bridge background and social preview image are in `public/pacific-65/media/`.
 
 ## Local preview
 
@@ -10,8 +10,8 @@ Astro's ordinary build and dev server cover the homepage and landing page. Use t
 
 ## Release boundaries
 
-Pushing to the website's main branch deploys the portfolio, landing page and trailer to Hostinger. Both mirror passes exclude `pacific-65/play/`, including the delete pass. The game has its own GitHub Actions release and rollback workflow in [pacific-65](https://github.com/therealmukul/pacific-65/actions/workflows/game.yml). Publishing a game release needs no website changes. Keep the shared media and analytics script available to older builds.
+Pushing to the website's main branch deploys the portfolio, landing page and media to Hostinger. Both mirror passes exclude `pacific-65/play/`, including the delete pass. The game has its own GitHub Actions release and rollback workflow in [pacific-65](https://github.com/therealmukul/pacific-65/actions/workflows/game.yml). Publishing a game release needs no website changes. Keep the shared media and analytics script available to older builds.
 
 ## Measurement
 
-The production hostname loads the existing PostHog project. Local previews send no events. Filter by the prefix `pacific65_`. The main path is play_clicked → game_ready → drive_started → quarter_mile → drive_finished. The quarter-mile event measures new travel even on a resumed drive. The author_clicked and portfolio_clicked events measure visits back to the personal site. The trailer, controls, sharing and photo actions have separate events. A share button click does not prove a link was sent.
+The production hostname loads the existing PostHog project. Local previews send no events. Filter by the prefix `pacific65_`. The main path is play_clicked → game_ready → drive_started → quarter_mile → drive_finished. The quarter-mile event measures new travel even on a resumed drive. The author_clicked and portfolio_clicked events measure visits back to the personal site. Controls, sharing and in-game photo actions have separate events. A share button click does not prove a link was sent.
