@@ -1,0 +1,186 @@
+---
+import { stops, road, elevation } from "./route.json";
+
+const bridge = stops.find(stop => stop.name === "Bixby Creek Bridge")!;
+---
+<button id="route" aria-haspopup="dialog" aria-controls="atlas" aria-label="Explore the route from Carmel to Big Sur" data-pacific="route_opened">
+  Carmel
+  <span class="trace">
+    <svg aria-hidden="true" viewBox="0 0 300 64">
+      <polyline points={road} />
+      {stops.map(stop => <circle cx={stop.x} cy={stop.y} r="3.2" />)}
+      <circle class="marker" cx={bridge.x} cy={bridge.y} r="5.5" />
+    </svg>
+    <span id="preview">Bixby · {bridge.miles} mi</span>
+  </span>
+  Big Sur
+</button>
+
+<dialog id="atlas" aria-labelledby="route-title">
+  <button class="close" aria-label="Close route">×</button>
+  <h2 id="route-title">Carmel to Big Sur</h2>
+  <p>Pick a dot or use the arrows to explore.</p>
+  <svg id="road" viewBox="0 0 300 64" aria-hidden="true">
+    <polyline points={road} />
+    {stops.map(stop => <circle cx={stop.x} cy={stop.y} r="2.5" />)}
+    <circle class="marker" cx={bridge.x} cy={bridge.y} r="4" />
+  </svg>
+  <div class="ends"><span>Carmel</span><span>Big Sur</span></div>
+  <div class="browse">
+    <button id="previous" aria-label="Previous landmark">←</button>
+    <div aria-live="polite" aria-atomic="true">
+      <strong id="landmark">{bridge.name}</strong>
+      <span id="distance">{bridge.miles} mi from Carmel · {bridge.feet} ft elevation</span>
+    </div>
+    <button id="next" aria-label="Next landmark">→</button>
+  </div>
+  <svg id="profile" viewBox="-4 -6 508 90" aria-label="Road elevation along the route" role="img">
+    <polygon points={elevation + " 500,80 0,80"} />
+    <polyline points={elevation} />
+    <line x1={bridge.u} x2={bridge.u} y1="0" y2="80" />
+    <circle cx={bridge.u} cy={bridge.v} r="5" />
+  </svg>
+  <div class="ends"><span>0 mi</span><span>Road elevation</span><span>23.6 mi</span></div>
+  <small>Route © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · USGS 3DEP</small>
+</dialog>
+
+<script>
+  import { stops } from "./route.json";
+  const route = document.querySelector<HTMLButtonElement>("#route")!;
+  const atlas = document.querySelector<HTMLDialogElement>("#atlas")!;
+  const trace = route.querySelector("svg")!;
+  const road = atlas.querySelector<SVGSVGElement>("#road")!;
+  const profile = atlas.querySelector("#profile")!;
+  const cursor = profile.querySelector("line")!;
+  const previous = atlas.querySelector<HTMLButtonElement>("#previous")!;
+  const next = atlas.querySelector<HTMLButtonElement>("#next")!;
+  const last = stops.length - 1;
+  const preview = route.querySelector("#preview")!;
+  let selected = stops.findIndex(stop => stop.name === "Bixby Creek Bridge");
+
+  function show(index: number) {
+    selected = Math.max(0, Math.min(last, index));
+    const stop = stops[selected];
+    const miles = stop.miles.toFixed(1) + " mi";
+    const name = stop.name.replace(" Creek Bridge", "").replace(" State Park", "");
+    preview.textContent = name + " · " + miles;
+    atlas.querySelector("#landmark")!.textContent = stop.name;
+    atlas.querySelector("#distance")!.textContent = miles + " from Carmel · " + stop.feet + " ft elevation";
+    for (const map of [trace, road]) {
+      const marker = map.querySelector(".marker")!;
+      marker.setAttribute("cx", String(stop.x));
+      marker.setAttribute("cy", String(stop.y));
+    }
+    cursor.setAttribute("x1", String(stop.u));
+    cursor.setAttribute("x2", String(stop.u));
+    profile.querySelector("circle")!.setAttribute("cx", String(stop.u));
+    profile.querySelector("circle")!.setAttribute("cy", String(stop.v));
+    const active = document.activeElement;
+    previous.disabled = selected === 0;
+    next.disabled = selected === last;
+    if (active === previous && previous.disabled) next.focus();
+    if (active === next && next.disabled) previous.focus();
+  }
+
+  // Convert to SVG coordinates, including any space around the scaled drawing.
+  function nearest(map: SVGSVGElement, event: MouseEvent) {
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(map.getScreenCTM()!.inverse());
+    let closest = 0;
+    let distance = Infinity;
+    for (const [index, stop] of stops.entries()) {
+      const delta = Math.abs(point.x - stop.x);
+      if (delta < distance) {
+        distance = delta;
+        closest = index;
+      }
+    }
+    return closest;
+  }
+
+  route.addEventListener("pointermove", event => {
+    if (event.pointerType === "mouse" && event.target !== preview) {
+      const index = nearest(trace, event);
+      if (index !== selected) show(index);
+    }
+  });
+  route.addEventListener("click", event => {
+    show(event.detail && event.target !== preview ? nearest(trace, event) : selected);
+    atlas.showModal();
+  });
+  road.addEventListener("click", event => show(nearest(road, event)));
+  previous.onclick = () => show(selected - 1);
+  next.onclick = () => show(selected + 1);
+  atlas.addEventListener("keydown", event => {
+    const positions: Record<string, number> = {
+      ArrowLeft: selected - 1, ArrowRight: selected + 1, Home: 0, End: last,
+    };
+    if (Object.hasOwn(positions, event.key)) {
+      event.preventDefault();
+      show(positions[event.key]);
+    }
+  });
+</script>
+
+<style>
+  #route {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1vw;
+    align-self: center;
+    justify-self: center;
+    font: 600 clamp(11px, .88vw, 15px) Inter, sans-serif;
+    white-space: nowrap;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    min-height: 50px;
+  }
+  .trace { position: relative; width: clamp(215px, 19vw, 364px); }
+  svg { display: block; width: 100%; color: var(--red); }
+  polyline { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; }
+  circle { fill: currentColor; }
+  .marker { fill: var(--paper); stroke: currentColor; stroke-width: 2.5; }
+  #preview {
+    position: absolute;
+    top: 28%;
+    left: 50%;
+    translate: -50% -50%;
+    font-size: clamp(11px, .88vw, 15px);
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  #preview::after {
+    content: "";
+    display: inline-block;
+    vertical-align: .05em;
+    width: .6em;
+    height: .6em;
+    margin-left: .45em;
+    border-top: 1px solid var(--red);
+    border-right: 1px solid var(--red);
+    background: linear-gradient(135deg, transparent 43%, var(--red) 45% 56%, transparent 58%);
+  }
+  #route:hover #preview, #route:focus-visible #preview { color: var(--red); text-decoration: underline; }
+  #road { margin-top: 28px; cursor: crosshair; }
+  #road polyline { stroke-width: 1.1; }
+  .ends { display: flex; justify-content: space-between; font-size: 12px; }
+  .browse { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; margin: 22px -8px; text-align: center; }
+  .browse button { color: var(--red); font-size: 26px; }
+  .browse button:disabled { opacity: .3; cursor: default; }
+  strong { font: 400 clamp(23px, 6vw, 32px)/1.1 "Instrument Serif", serif; }
+  #distance { display: block; font-size: 13px; margin-top: 6px; }
+  #profile polygon { fill: #aa2a191a; }
+  line { stroke: var(--ink); stroke-dasharray: 3 3; }
+  small { display: block; margin-top: 26px; }
+  @media (max-width: 840px), (max-aspect-ratio: 11/10) {
+    #route { grid-row: 3; height: 74px; gap: 12px; width: min(100%, 435px); }
+    .trace { flex: 1; min-width: 0; }
+    #preview { font-size: 11px; }
+  }
+  @media (max-width: 365px) {
+    #route { font-size: 10px; height: 64px; gap: 6px; }
+    #preview { font-size: 10px; top: 20%; }
+    #distance { text-wrap: balance; }
+  }
+</style>
