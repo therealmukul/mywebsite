@@ -1,17 +1,14 @@
 ---
 import PostHog from "@components/posthog.astro";
-import "@fontsource/plus-jakarta-sans/latin-500.css";
-import "@fontsource/plus-jakarta-sans/latin-600.css";
-import "@fontsource/plus-jakarta-sans/latin-700.css";
-import "@fontsource/jetbrains-mono/latin-400.css";
+import Route from "@components/pacific/Route.astro";
+import "@fontsource/instrument-serif/latin-400.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-600.css";
 
 const base = "/pacific-65/media/";
 const title = "Pacific ’65 — Carmel to Big Sur";
-const introParagraphs = [
-  "I wanted to see how close I could get to recreating the drive from Carmel to Big Sur in a browser. So I spent a ridiculous amount of time rebuilding all 23.6 miles of California’s Highway 1 at 1:1 scale using real-world LiDAR data.",
-  "Drive it at the same speed, and you’ll get there in about the same time. Yours to explore in a 1965 Mustang.",
-];
-const description = introParagraphs.join(" ");
+const description = "I rebuilt 23.6 miles of Highway 1 at full scale using LiDAR data. You can drive the whole stretch in a ’65 Mustang, right in your browser.";
 const url = new URL("/pacific-65/", Astro.site);
 const bridgeAlt = "A cherry-red 1965 Mustang crossing Bixby Creek Bridge in the evening sun";
 ---
@@ -20,7 +17,7 @@ const bridgeAlt = "A cherry-red 1965 Mustang crossing Bixby Creek Bridge in the 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <meta name="theme-color" content="#151917" />
+    <meta name="theme-color" content="#f9f4e6" />
     <link rel="icon" href="/favicon.png"/>
     <title>{title} | Mukul Surajiwale</title>
     <link rel="canonical" href={url} />
@@ -36,48 +33,41 @@ const bridgeAlt = "A cherry-red 1965 Mustang crossing Bixby Creek Bridge in the 
     <PostHog />
   </head>
   <body>
-    <main id="coast">
-      <picture id="scene">
-        <source media="(max-aspect-ratio: 6/5)" srcset={base+"portrait.webp"} />
-        <img id="panorama" src={base+"bridge.webp"} srcset={base+"bridge-small.webp 1280w, "+base+"bridge.webp 2560w"} sizes="100vw" fetchpriority="high" alt={bridgeAlt} />
-      </picture>
-      <header>
-        <a href="/" data-pacific="portfolio_clicked" class="byline">
-          <svg viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg>
-          Mukul Surajiwale
-        </a>
-        <nav aria-label="Game information">
-          <button id="controls" data-pacific="controls" aria-haspopup="dialog">
-            <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15.5h8"/></svg>
-            <span>Controls</span>
-          </button>
-          <button id="share" data-pacific="share_clicked" aria-label="Share Pacific ’65">
-            <svg viewBox="0 0 24 24"><path d="M5 10H3v10h18V10h-2M12 15V2m-5 5 5-5 5 5"/></svg>
-            <span>Share</span>
-          </button>
-        </nav>
-      </header>
-      <section class="intro" aria-label="Pacific ’65">
-        <div class="route">
-          <svg class="shield" viewBox="0 0 47 52" role="img" aria-label="California Highway 1">
-            <path d="M2 11Q23.5 -6 45 11L42 33Q39 42 23.5 50Q8 42 5 33Z" fill="#125942" stroke="#fff9e9" stroke-width="2"/>
-            <text x="23.5" y="17" font-size="6" font-weight="bold">CALIFORNIA</text>
-            <text x="23.5" y="39" font-size="25" font-weight="bold">1</text>
+    <main>
+      <h1><img src="/pacific-65/pacific-65.svg" width="426" height="135" alt="Pacific ’65" /></h1>
+      <Route />
+      <nav aria-label="Game information">
+        <button id="controls" data-pacific="controls" aria-haspopup="dialog" aria-controls="guide">Controls</button>
+        <button id="share" data-pacific="share_clicked" aria-label="Share Pacific ’65">Share</button>
+      </nav>
+      <figure>
+        <picture>
+          <source media="(max-aspect-ratio: 11/10)" srcset={base + "portrait.webp"} />
+          <img src={base + "bridge.webp"} srcset={base + "bridge-small.webp 1280w, " + base + "bridge.webp 2560w"} sizes="94vw" fetchpriority="high" alt={bridgeAlt} />
+        </picture>
+        <figcaption>Bixby Creek Bridge, mile 12.9</figcaption>
+      </figure>
+      <footer>
+        <p class="headline">I spent a ridiculous amount of time making this drive take the right amount of time.</p>
+        <p class="details">{description}</p>
+        <button id="story" data-pacific="story_opened" aria-haspopup="dialog" aria-controls="making">How I built it</button>
+        <a class="start" href="/pacific-65/play/" data-pacific="play_clicked">
+          Start drive
+          <svg width="26" height="16" viewBox="0 0 28 16" aria-hidden="true">
+            <path d="M1 8H26M19 1l7 7-7 7" stroke="currentColor" fill="none" stroke-width="2"/>
           </svg>
-          Carmel <svg class="line" viewBox="0 0 52 12"><path d="M1 6h49m-5-5 5 5-5 5"/></svg> Big Sur
-        </div>
-        <h1>Pacific <em>’65</em></h1>
-        {introParagraphs.map(paragraph => <p>{paragraph}</p>)}
-        <a class="play" href="/pacific-65/play/" data-pacific="play_clicked">
-          <svg viewBox="0 0 24 24"><path d="M6 4.2Q6 2 8 3l13 8q1.6 1 0 2L8 21q-2 1-2-1z" fill="currentColor" stroke="none"/></svg>
-          Play now
         </a>
-      </section>
-      <footer class="location">
-        <svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.75"/></svg>
-        Bixby Creek Bridge
+        <a class="signature" href="/" data-pacific="portfolio_clicked">Built by <em>Mukul Surajiwale</em></a>
       </footer>
     </main>
+    <dialog id="making" aria-labelledby="making-title">
+      <button class="close" aria-label="Close story">×</button>
+      <h2 id="making-title">How I built the drive</h2>
+      <p>I wanted to see how close I could get to recreating the drive from Carmel to Big Sur in a browser. That meant keeping all 23.6 miles of it. Drive at the same speed and it takes about as long as the real thing.</p>
+      <p>I used OpenStreetMap for the bends in the road and USGS LiDAR data for the rise and fall of the coast. The tricky part was Bixby. The elevation data follows the canyon floor, so I had to put the road back across the gap.</p>
+      <p>When you reach the bridge, you’re 12.9 miles in. Just over halfway.</p>
+      <button id="explore">Explore the route →</button>
+    </dialog>
     <dialog id="guide" aria-labelledby="guideTitle">
       <button class="close" aria-label="Close controls">×</button>
       <h2 id="guideTitle">Behind the wheel</h2>
@@ -91,132 +81,177 @@ const bridgeAlt = "A cherry-red 1965 Mustang crossing Bixby Creek Bridge in the 
     </dialog>
     <div id="feedback" role="status"></div>
     <script>
-      const byId = (id:string) => document.getElementById(id)!;
-      const guide = byId("guide") as HTMLDialogElement;
-      byId("controls").onclick=()=>guide.showModal();
-      guide.querySelector("button")!.onclick=()=>guide.close();
-      guide.onclick=(e)=>{
-        const box=guide.getBoundingClientRect();
-        if(e.target===guide && (e.clientX<box.left || e.clientX>box.right || e.clientY<box.top || e.clientY>box.bottom))guide.close();
+      const byId = (id: string) => document.getElementById(id)!;
+      const making = document.querySelector<HTMLDialogElement>("#making")!;
+      byId("story").onclick = () => making.showModal();
+      byId("controls").onclick = () => document.querySelector<HTMLDialogElement>("#guide")!.showModal();
+      byId("explore").onclick = () => {
+        making.close();
+        byId("route").click();
       };
-      let timer:number;
-      const notice=(message:string)=>{
+      for (const dialog of document.querySelectorAll("dialog")) {
+        dialog.querySelector<HTMLButtonElement>(".close")!.onclick = () => dialog.close();
+        dialog.onclick = (event) => {
+          const box = dialog.getBoundingClientRect();
+          if (event.target === dialog && (
+            event.clientX < box.left || event.clientX > box.right ||
+            event.clientY < box.top || event.clientY > box.bottom
+          )) dialog.close();
+        };
+      }
+      let timer: number;
+      const notice = (message: string) => {
         clearTimeout(timer);
-        byId("feedback").textContent=message;
-        timer=window.setTimeout(()=>byId("feedback").textContent="",2800);
+        byId("feedback").textContent = message;
+        timer = window.setTimeout(() => byId("feedback").textContent = "", 2800);
       };
-      byId("share").onclick=async()=>{
-        const url=location.origin+"/pacific-65/";
+      byId("share").onclick = async () => {
+        const url = location.origin + "/pacific-65/";
         try {
-          if(navigator.share) return await navigator.share({ title: "Pacific ’65", url });
+          if (navigator.share) return await navigator.share({ title: "Pacific ’65", url });
           await navigator.clipboard.writeText(url);
           notice("Link copied");
-        }catch(err){
-          if((err as Error).name!=="AbortError") window.prompt("Copy this link",url);
+        } catch (err) {
+          if ((err as Error).name !== "AbortError") window.prompt("Copy this link", url);
         }
       };
     </script>
   </body>
 </html>
-<style>
-  :global(*) { box-sizing:border-box; }
-  :global(body) { margin:0; background:#101417; color:#fffaf1; font:500 16px "Plus Jakarta Sans",sans-serif; --sun:#ffc367; }
-  #coast { --gutter:clamp(28px,5.5vw,104px);position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;
-    min-height:100vh;min-height:100svh;overflow:hidden;
-    padding:max(30px,4.8vh,env(safe-area-inset-top)) var(--gutter) max(32px,5vh,env(safe-area-inset-bottom)); }
-  #scene,#panorama,#coast::after { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% 52%;z-index:-2; }
-  #coast::after { content:"";z-index:-1;background:linear-gradient(90deg,rgba(7,13,16,.76),rgba(6,12,15,.5) 32%,transparent 65%),
-    linear-gradient(180deg,rgba(11,14,18,.48),transparent 22%,transparent 65%,rgba(5,10,13,.86)); }
-  header,nav,.route,.location,button,a,dl div,dd { display:flex;align-items:center; }
-  header,dl div { justify-content:space-between; }
-  a,button{gap:10px;color:inherit;text-decoration:none;cursor:pointer;font:600 .93rem "Plus Jakarta Sans",sans-serif;
-    background:transparent;border:0;padding:0;min-height:44px;transition:background .18s, color .18s,transform .22s;}
-  a:focus-visible,button:focus-visible {outline:3px solid #fff;outline-offset:5px}
-  svg:not(.shield){width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
-  .byline { gap:13px;font-size:1rem;letter-spacing:-.03em; }
-  .byline svg{transition:transform .2s;}
-  .byline:hover svg{transform:translateX(-4px)}
-  nav {gap:clamp(18px,2.4vw,40px);}
-  nav button {font-size:.9rem;text-shadow:0 1px 6px #0006;}
-  nav button svg{width:19px;height:19px}
-  #share {border:1px solid #fff6;border-radius:80px;padding:0 20px;background:#16192029;backdrop-filter:blur(12px)}
-  nav button:hover,.byline:hover {color:var(--sun)}
-  #share:hover{background:#111b22a1}
-  .intro{margin:4vh 0 4vh 1.7vw;max-width:46vw;}
-  .route {font:400 clamp(.75rem,1vw,1rem) "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;gap:16px;}
-  .route .line {width:3.4em;stroke-width:1.4;color:var(--sun);}
-  .shield {height:clamp(40px,3.8vw,62px);font-family:Arial,sans-serif;letter-spacing:0;fill:white;text-anchor:middle;}
-  h1 {font:italic bold clamp(5rem,9.3vw,11.5rem)/1 Georgia,serif;letter-spacing:-.064em;margin:.16em 0 .2em -.036em;white-space:nowrap;text-shadow:0 .04em .25em #170c0722;}
-  h1 em{color:var(--sun);margin-left:-.045em;letter-spacing:-.07em;}
-  p {font-size:clamp(1rem,1.28vw,1.42rem);letter-spacing:-.013em;line-height:1.65;color:#fffaf2ed;margin:0;text-wrap:pretty;}
-  .intro p {text-wrap:balance;max-width:min(100%,27em);text-shadow:0 1px 7px #0005}
-  .intro p + p {margin-top:.85em;}
-  .play {width:fit-content;margin-top:clamp(26px,4.2vh,52px);font-size:1rem;font-weight:700;
-    border-radius:80px;background:var(--sun);color:#171814;padding:0 33px;height:60px;justify-content:center;box-shadow:0 4px 16px #0e090820;}
-  .play:hover {background:#ffd694;transform:translateY(-2px)}
-  .play svg {width:18px;margin-left:-3px;}
-  .location {gap:10px;font-size:.91rem;font-weight:500;color:#fffaf1df;letter-spacing:-.01em;}
-  .location svg {width:18px;color:var(--sun)}
-  dialog{width:min(420px,92vw);background:#152026;color:#fffaf2;border:1px solid #fff3;border-radius:22px;padding:32px;max-height:92dvh;}
-  dialog::backdrop {background:#070a0dd1;backdrop-filter:blur(8px)}
-  h2 {font:italic bold 2rem/1.15 Georgia,serif;letter-spacing:-.05em;margin:0 26px 18px 0;}
-  dialog p{font-size:.92rem;color:#d3dbdc}
-  .close{position:absolute;right:12px;top:12px;background:#0b1219ba;border-radius:100%;width:44px;justify-content:center;font-size:24px;z-index:1;}
-  .close:hover{background:#111;color:var(--sun)}
-  dl {margin:20px 0 0}
-  dl div {border-top:1px solid #ffffff1c;padding:8px 0;font-size:.89rem;}
-  dd {margin:0;gap:6px;}
-  kbd{font:400 .85rem "JetBrains Mono",monospace;background:#ffffff10;border:1px solid #ffffff38;border-radius:5px;padding:4px 7px;color:var(--sun);min-width:28px;text-align:center}
-  #feedback:not(:empty){position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:14px 24px;background:#faf4e9;color:#171b1a;border-radius:60px;box-shadow:0 6px 22px #0004;}
-  @media (max-aspect-ratio: 3/2) {
-    #panorama {object-position:84% 50%;}
-    .intro { margin-left:0; }
-    .intro p { max-width:36vw; }
-    h1{font-size:9.5vw}
+<style is:global>
+  * { box-sizing: border-box; }
+  body {
+    --paper: #f9f4e6;
+    --ink: #24241b;
+    --red: #aa2a19;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 16px/1.5 Inter, sans-serif;
+    margin: 0;
   }
-  @media(max-width:900px){
-    .play{height:53px;padding:0 23px;font-size:.92rem}
-    .route{gap:11px}
+  h1, h2, p, figure { margin: 0; }
+  a, button { font: inherit; color: inherit; text-underline-offset: 4px; cursor: pointer; }
+  button { background: none; border: none; padding: 0; min-height: 44px; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  main {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: auto minmax(31vw, 1fr) auto;
+    min-height: 100svh;
+    padding: env(safe-area-inset-top) max(3.15vw, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(3.15vw, env(safe-area-inset-left));
   }
-  @media(max-aspect-ratio: 6/5), (max-width:700px) and (orientation:portrait) {
-    #coast {--gutter:6vw;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom));min-height:max(100svh,740px);}
-    #coast::after {background:linear-gradient(180deg,#091316d6, #101416ad 55%,#121b1f11 68%,#0a1115de 97%)}
-    #panorama {object-position:51% 52%;height:69%;top:24%;mask-image:linear-gradient(transparent,#000 24%,#000 89%,transparent);}
-    .intro{margin:clamp(25px,6vh,80px) 0 auto;max-width:none;}
-    .route{font-size:.69rem;gap:12px}
-    .shield{height:34px}
-    h1{font-size:min(17.5vw,11.5vh);margin-top:.16em;margin-bottom:.22em;}
-    .intro p{font-size:clamp(.92rem,3.8vw,1.18rem);max-width:26em;line-height:1.53}
-    .play{margin-top:22px}
-    .location{justify-content:center;font-size:.8rem;margin-top:21vh;}
+  h1 { width: clamp(174px, 16vw, 335px); align-self: center; margin: max(12px, 1.15vw) 0; }
+  h1 img { display: block; width: 100%; height: auto; }
+  nav { display: flex; align-items: center; gap: 2.3vw; justify-self: end; font-size: clamp(14px, 1vw, 18px); }
+  nav button:hover, .signature:hover em { text-decoration: underline; }
+  figure { grid-column: 1 / -1; position: relative; }
+  picture { position: absolute; inset: 0; }
+  picture img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% 66%; }
+  figcaption { position: absolute; left: 1.8vw; bottom: 1.6vw; color: var(--paper); font: italic 15px Georgia, serif; text-shadow: 0 1px 5px #000; }
+  footer {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.38fr 1fr auto;
+    grid-template-rows: 1fr auto 1fr;
+    column-gap: 4vw;
+    padding: 2.55vw 0 2.85vw;
   }
-  @media(max-aspect-ratio: 6/5) and (min-width:700px) {
-    .intro {margin-top:4vh;}
-    .intro p {max-width:30em;}
-    #panorama{height:75%;top:23%;}
-    .location{justify-content:flex-start;margin-top:18vh;}
+  .headline {
+    grid-row: 1 / -1;
+    align-self: center;
+    font: 400 clamp(38px, 3.8vw, 80px)/1.01 "Instrument Serif", serif;
+    letter-spacing: -.03em;
+    text-wrap: balance;
   }
-  @media(max-aspect-ratio: 1/2) {
-    #panorama {height:62%;top:28%;}
+  .details {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: end;
+    font-size: clamp(15px, 1.1vw, 22px);
+    line-height: 1.55;
+    letter-spacing: -.016em;
+    text-wrap: pretty;
   }
-  @media(min-aspect-ratio: 21/10){
-    #panorama{object-position:75% 69%;}
+  #story, #explore { color: var(--red); text-decoration: underline; text-decoration-thickness: 1px; }
+  #story { grid-column: 2; grid-row: 3; justify-self: start; align-self: start; font-size: clamp(13px, .95vw, 18px); }
+  .start {
+    grid-column: 3;
+    grid-row: 2;
+    background: var(--red);
+    color: var(--paper);
+    border-radius: 2px;
+    padding: 21px 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 23px;
+    white-space: nowrap;
+    font: 600 clamp(17px, 1.25vw, 23px)/1 Inter, sans-serif;
+    letter-spacing: -.025em;
+    text-decoration: none;
   }
-  @media(max-width:700px){
-    nav{gap:6px}
-    nav button, #share { border:1px solid #fff5;border-radius:50%;justify-content:center;width:44px;padding:0; }
-    nav span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-    .byline {font-size:.86rem;gap:7px;}
-    .play{padding:0 19px;font-size:.86rem;gap:7px;}
+  .start:hover { background: #8d1f11; }
+  .signature {
+    grid-column: 3;
+    grid-row: 3;
+    justify-self: center;
+    align-self: start;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-height: 44px;
+    padding-top: 10px;
+    text-decoration: none;
+    font-size: 12px;
+    color: #544b40;
   }
-  @media(max-height:590px) and (orientation:landscape) {
-    #coast{padding:12px 4vw 16px;min-height:max(360px,100svh);}
-    .intro{margin:7px 0;max-width:46vw;}
-    h1{font-size:min(9.6vw,18vh);}
-    .intro p{font-size:clamp(.76rem,2.9vh,1rem);line-height:1.4;max-width:44vw;}
-    .route{font-size:.65rem}.shield{height:28px}
-    .location{font-size:.8rem}
-    .play{margin-top:14px;height:44px;font-size:.8rem;padding:0 14px;}
+  .signature em { font: italic 400 22px/1.25 "Instrument Serif", serif; color: var(--ink); }
+  dialog {
+    width: min(92vw, 500px);
+    max-height: 92dvh;
+    border: none;
+    background: var(--paper);
+    color: var(--ink);
+    padding: clamp(22px, 5vw, 36px);
+    font-size: 15px;
+    line-height: 1.55;
   }
-  @media(prefers-reduced-motion: reduce) {a,button,svg{transition:none!important}}
+  dialog::backdrop { background: #100d09ab; }
+  dialog h2 { font: 400 clamp(35px, 6vw, 42px)/1.05 "Instrument Serif", serif; margin: 0 34px 20px 0; }
+  dialog p { margin: 14px 0; }
+  dialog .close { position: absolute; top: 6px; right: 8px; width: 44px; font-size: 28px; }
+  dl div { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #392d2233; padding: 6px 0; }
+  dd { margin: 0; }
+  kbd { display: inline-block; text-align: center; min-width: 25px; padding: 1px 6px; border: 1px solid #392d2255; border-radius: 4px; margin-left: 4px; }
+  #feedback:not(:empty) { position: fixed; bottom: 22px; left: 50%; translate: -50% 0; padding: 12px; background: var(--ink); color: var(--paper); font-size: 14px; }
+  @media (max-width: 1050px) {
+    footer { column-gap: 2vw; }
+    .start { padding: 19px; gap: 16px; }
+  }
+  @media (max-width: 840px), (max-aspect-ratio: 11/10) {
+    main {
+      padding-inline: max(5vw, env(safe-area-inset-left)) max(5vw, env(safe-area-inset-right));
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto minmax(48vw, 1fr) auto auto;
+    }
+    #route { grid-column: 1 / -1; }
+    h1 { width: clamp(130px, 39vw, 220px); margin: 17px 0 21px; }
+    nav { font-size: 13px; gap: 16px; grid-row: 1; grid-column: 2; }
+    figure { grid-row: 2; }
+    picture img { object-position: 54% 55%; }
+    figcaption { display: none; }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px 8px; padding: 0 0 12px; }
+    .headline { font-size: clamp(32px, 9vw, 56px); line-height: 1.04; }
+    .details { width: 100%; font-size: clamp(14px, 3.9vw, 19px); line-height: 1.45; }
+    .start { padding: 17px 22px; gap: 18px; font-size: 16px; }
+    #story { order: 1; align-self: center; }
+    .signature { order: 2; width: 100%; justify-content: center; padding: 6px 0 0; border-top: 1px solid #392d2233; }
+  }
+  @media (max-width: 360px) {
+    nav { font-size: 12px; gap: 11px; }
+    .start { padding: 15px; gap: 12px; }
+    .headline { font-size: 8.8vw; }
+    footer { row-gap: 12px; }
+    h1 { margin: 12px 0 16px; }
+  }
 </style>
