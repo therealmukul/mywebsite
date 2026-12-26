@@ -3,8 +3,8 @@ import { stops, road, elevation } from "./route.json";
 
 const bridge = stops.find(stop => stop.name === "Bixby Creek Bridge")!;
 ---
-<button id="route" aria-haspopup="dialog" aria-controls="atlas" aria-label="Explore the route from Carmel to Big Sur" data-pacific="route_opened">
-  Carmel
+<button id="route" aria-haspopup="dialog" aria-controls="atlas" aria-label="Explore the route from Big Sur to Carmel" data-pacific="route_opened">
+  Big Sur
   <span class="trace">
     <svg aria-hidden="true" viewBox="0 0 300 64">
       <polyline points={road} />
@@ -13,24 +13,24 @@ const bridge = stops.find(stop => stop.name === "Bixby Creek Bridge")!;
     </svg>
     <span id="preview">Bixby · {bridge.miles} mi</span>
   </span>
-  Big Sur
+  Carmel
 </button>
 
 <dialog id="atlas" aria-labelledby="route-title">
   <button class="close" aria-label="Close route">×</button>
-  <h2 id="route-title">Carmel to Big Sur</h2>
+  <h2 id="route-title">Big Sur to Carmel</h2>
   <p>Pick a dot or use the arrows to explore.</p>
   <svg id="road" viewBox="0 0 300 64" aria-hidden="true">
     <polyline points={road} />
     {stops.map(stop => <circle cx={stop.x} cy={stop.y} r="2.5" />)}
     <circle class="marker" cx={bridge.x} cy={bridge.y} r="4" />
   </svg>
-  <div class="ends"><span>Carmel</span><span>Big Sur</span></div>
+  <div class="ends"><span>Big Sur</span><span>Carmel</span></div>
   <div class="browse">
     <button id="previous" aria-label="Previous landmark">←</button>
     <div aria-live="polite" aria-atomic="true">
       <strong id="landmark">{bridge.name}</strong>
-      <span id="distance">{bridge.miles} mi from Carmel · {bridge.feet} ft elevation</span>
+      <span id="distance">{bridge.miles} mi from Big Sur · {bridge.feet} ft elevation</span>
     </div>
     <button id="next" aria-label="Next landmark">→</button>
   </div>
@@ -65,7 +65,7 @@ const bridge = stops.find(stop => stop.name === "Bixby Creek Bridge")!;
     const name = stop.name.replace(" Creek Bridge", "").replace(" State Park", "");
     preview.textContent = name + " · " + miles;
     atlas.querySelector("#landmark")!.textContent = stop.name;
-    atlas.querySelector("#distance")!.textContent = miles + " from Carmel · " + stop.feet + " ft elevation";
+    atlas.querySelector("#distance")!.textContent = miles + " from Big Sur · " + stop.feet + " ft elevation";
     for (const map of [trace, road]) {
       const marker = map.querySelector(".marker")!;
       marker.setAttribute("cx", String(stop.x));
@@ -129,7 +129,7 @@ const bridge = stops.find(stop => stop.name === "Bixby Creek Bridge")!;
     gap: 1vw;
     align-self: center;
     justify-self: center;
-    font: 600 clamp(11px, .88vw, 15px) Inter, sans-serif;
+    font: 500 clamp(13px, 1vw, 17px) Oswald, "Arial Narrow", sans-serif;
     white-space: nowrap;
     letter-spacing: .09em;
     text-transform: uppercase;
@@ -145,8 +145,7 @@ const bridge = stops.find(stop => stop.name === "Bixby Creek Bridge")!;
     top: 28%;
     left: 50%;
     translate: -50% -50%;
-    font-size: clamp(11px, .88vw, 15px);
-    font-weight: 400;
+    font: italic clamp(12px, .95vw, 16px) Georgia, serif;
     letter-spacing: 0;
     text-transform: none;
   }
