@@ -3,11 +3,12 @@ import PostHog from "@components/posthog.astro";
 import Route from "@components/pacific/Route.astro";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
-import "@fontsource/inter/latin-400.css";
-import "@fontsource/inter/latin-600.css";
+import { stops } from "@components/pacific/route.json";
+
+const bridge = stops.find(stop => stop.name === "Bixby Creek Bridge")!;
 
 const base = "/pacific-65/media/";
-const title = "Pacific ’65 — Carmel to Big Sur";
+const title = "Pacific ’65 — Big Sur to Carmel";
 const description = "I rebuilt 23.6 miles of Highway 1 at full scale using LiDAR data. You can drive the whole stretch in a ’65 Mustang, right in your browser.";
 const url = new URL("/pacific-65/", Astro.site);
 const bridgeAlt = "A cherry-red 1965 Mustang crossing Bixby Creek Bridge in the evening sun";
@@ -18,6 +19,8 @@ const bridgeAlt = "A cherry-red 1965 Mustang crossing Bixby Creek Bridge in the 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#f9f4e6" />
+    <link rel="license" href="/pacific-65/fonts/racing-sans-one-LICENSE.txt" title="Racing Sans One" />
+    <link rel="license" href="/pacific-65/fonts/oswald-LICENSE.txt" title="Oswald" />
     <link rel="icon" href="/favicon.png"/>
     <title>{title} | Mukul Surajiwale</title>
     <link rel="canonical" href={url} />
@@ -37,6 +40,7 @@ const bridgeAlt = "A cherry-red 1965 Mustang crossing Bixby Creek Bridge in the 
       <h1><img src="/pacific-65/pacific-65.svg" width="426" height="135" alt="Pacific ’65" /></h1>
       <Route />
       <nav aria-label="Game information">
+        <a href="/pacific-65/play/" data-pacific="play_clicked">Main menu</a>
         <button id="controls" data-pacific="controls" aria-haspopup="dialog" aria-controls="guide">Controls</button>
         <button id="share" data-pacific="share_clicked" aria-label="Share Pacific ’65">Share</button>
       </nav>
@@ -45,14 +49,14 @@ const bridgeAlt = "A cherry-red 1965 Mustang crossing Bixby Creek Bridge in the 
           <source media="(max-aspect-ratio: 11/10)" srcset={base + "portrait.webp"} />
           <img src={base + "bridge.webp"} srcset={base + "bridge-small.webp 1280w, " + base + "bridge.webp 2560w"} sizes="94vw" fetchpriority="high" alt={bridgeAlt} />
         </picture>
-        <figcaption>Bixby Creek Bridge, mile 12.9</figcaption>
+        <figcaption>Bixby Creek Bridge, mile {bridge.miles}</figcaption>
       </figure>
       <footer>
         <p class="headline">I spent a ridiculous amount of time making this drive take the right amount of time.</p>
         <p class="details">{description}</p>
         <button id="story" data-pacific="story_opened" aria-haspopup="dialog" aria-controls="making">How I built it</button>
-        <a class="start" href="/pacific-65/play/?view=cockpit&amp;radio=side-by-side" data-pacific="play_clicked">
-          Start drive
+        <a class="start" href="/pacific-65/play/?view=cockpit&amp;direction=north" data-pacific="play_clicked">
+          Just cruise
           <svg width="26" height="16" viewBox="0 0 28 16" aria-hidden="true">
             <path d="M1 8H26M19 1l7 7-7 7" stroke="currentColor" fill="none" stroke-width="2"/>
           </svg>
@@ -65,13 +69,13 @@ const bridgeAlt = "A cherry-red 1965 Mustang crossing Bixby Creek Bridge in the 
       <h2 id="making-title">How I built the drive</h2>
       <p>I wanted to see how close I could get to recreating the drive from Carmel to Big Sur in a browser. That meant keeping all 23.6 miles of it. Drive at the same speed and it takes about as long as the real thing.</p>
       <p>I used OpenStreetMap for the bends in the road and USGS LiDAR data for the rise and fall of the coast. The tricky part was Bixby. The elevation data follows the canyon floor, so I had to put the road back across the gap.</p>
-      <p>When you reach the bridge, you’re 12.9 miles in. Just over halfway.</p>
+      <p>Heading north from Big Sur, you reach Bixby {bridge.miles} miles in. Just shy of halfway.</p>
       <button id="explore">Explore the route →</button>
     </dialog>
     <dialog id="guide" aria-labelledby="guideTitle">
       <button class="close" aria-label="Close controls">×</button>
       <h2 id="guideTitle">Behind the wheel</h2>
-      <p>Use the arrow keys or WASD. On a phone, turn sideways and use the on-screen pedals and steering buttons.</p>
+      <p>Use the arrow keys or WASD. On a phone, turn sideways. Slide the stick to steer and the pedal up for gas or down to brake.</p>
       <dl>
         {["Accelerate|W|↑","Brake or reverse|S|↓","Steer|A|D","Auto-drive|P","Change camera|C","Photo mode|X","Radio|J","Pause|Esc"].map(line=>{
           const [label,...keys]=line.split('|');
@@ -119,6 +123,17 @@ const bridgeAlt = "A cherry-red 1965 Mustang crossing Bixby Creek Bridge in the 
   </body>
 </html>
 <style is:global>
+  @font-face {
+    font-family: "Racing Sans One";
+    src: url("/pacific-65/fonts/racing-sans-one-latin-400-normal.woff2") format("woff2");
+    font-display: swap;
+  }
+  @font-face {
+    font-family: Oswald;
+    font-weight: 500;
+    src: url("/pacific-65/fonts/oswald-latin-500-normal.woff2") format("woff2");
+    font-display: swap;
+  }
   * { box-sizing: border-box; }
   body {
     --paper: #f9f4e6;
@@ -126,7 +141,7 @@ const bridgeAlt = "A cherry-red 1965 Mustang crossing Bixby Creek Bridge in the 
     --red: #aa2a19;
     background: var(--paper);
     color: var(--ink);
-    font: 400 16px/1.5 Inter, sans-serif;
+    font: 400 16px/1.5 Georgia, serif;
     margin: 0;
   }
   h1, h2, p, figure { margin: 0; }
@@ -143,7 +158,10 @@ const bridgeAlt = "A cherry-red 1965 Mustang crossing Bixby Creek Bridge in the 
   h1 { width: clamp(174px, 16vw, 335px); align-self: center; margin: max(12px, 1.15vw) 0; }
   h1 img { display: block; width: 100%; height: auto; }
   nav { display: flex; align-items: center; gap: 2.3vw; justify-self: end; font-size: clamp(14px, 1vw, 18px); }
-  nav button:hover, .signature:hover em { text-decoration: underline; }
+  nav, #story, #explore { font-family: Oswald, "Arial Narrow", sans-serif; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+  nav button { text-transform: inherit; letter-spacing: inherit; }
+  nav a { text-decoration: none; display: flex; align-items: center; min-height: 44px; white-space: nowrap; }
+  nav a:hover, nav button:hover, .signature:hover em { text-decoration: underline; }
   figure { grid-column: 1 / -1; position: relative; }
   picture { position: absolute; inset: 0; }
   picture img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% 66%; }
@@ -186,7 +204,7 @@ const bridgeAlt = "A cherry-red 1965 Mustang crossing Bixby Creek Bridge in the 
     justify-content: center;
     gap: 23px;
     white-space: nowrap;
-    font: 600 clamp(17px, 1.25vw, 23px)/1 Inter, sans-serif;
+    font: 400 clamp(20px, 1.5vw, 28px)/1 "Racing Sans One", Georgia, serif;
     letter-spacing: -.025em;
     text-decoration: none;
   }
@@ -236,22 +254,22 @@ const bridgeAlt = "A cherry-red 1965 Mustang crossing Bixby Creek Bridge in the 
     }
     #route { grid-column: 1 / -1; }
     h1 { width: clamp(130px, 39vw, 220px); margin: 17px 0 21px; }
-    nav { font-size: 13px; gap: 16px; grid-row: 1; grid-column: 2; }
+    nav { font-size: clamp(11px, 3vw, 15px); gap: clamp(9px, 3vw, 16px); grid-row: 1; grid-column: 2; }
     figure { grid-row: 2; }
     picture img { object-position: 54% 55%; }
     figcaption { display: none; }
     footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px 8px; padding: 0 0 12px; }
     .headline { font-size: clamp(32px, 9vw, 56px); line-height: 1.04; }
     .details { width: 100%; font-size: clamp(14px, 3.9vw, 19px); line-height: 1.45; }
-    .start { padding: 17px 22px; gap: 18px; font-size: 16px; }
+    .start { padding: 17px 22px; gap: 18px; font-size: 19px; }
     #story { order: 1; align-self: center; }
     .signature { order: 2; width: 100%; justify-content: center; padding: 6px 0 0; border-top: 1px solid #392d2233; }
   }
   @media (max-width: 360px) {
-    nav { font-size: 12px; gap: 11px; }
+    nav { font-size: 11px; gap: 8px; }
     .start { padding: 15px; gap: 12px; }
     .headline { font-size: 8.8vw; }
     footer { row-gap: 12px; }
-    h1 { margin: 12px 0 16px; }
+    h1 { width: 36vw; margin: 12px 0 16px; }
   }
 </style>
