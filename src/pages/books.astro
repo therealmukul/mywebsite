@@ -5,7 +5,13 @@ import BackToPrev from "@components/BackToPrev.astro";
 import { books } from "@lib/books";
 ---
 
-<PageLayout title="Books" description="Books I recommend.">
+<PageLayout title="Books" description="Books I recommend." entity={{
+  "@type": "ItemList",
+  itemListOrder: "https://schema.org/ItemListUnordered",
+  itemListElement: books.map(({ title, author }) => ({
+    "@type": "Book", name: title, author: { "@type": "Person", name: author },
+  })),
+}}>
   <Container>
     <div class="animate">
       <BackToPrev href="/">
@@ -13,9 +19,9 @@ import { books } from "@lib/books";
       </BackToPrev>
     </div>
     <div class="space-y-6 my-10">
-      <div class="animate font-display text-2xl text-content-primary">
+      <h1 class="animate font-display text-2xl text-content-primary">
         Books I recommend
-      </div>
+      </h1>
       <p class="animate text-sm text-content-secondary">
         I’m usually drawn to history, economics, biographies, science, and anything that reshapes how I think about systems.
       </p>

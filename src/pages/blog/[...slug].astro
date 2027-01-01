@@ -1,5 +1,6 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import { getPosts } from "@lib/publication";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import FormattedDate from "@components/FormattedDate.astro";
@@ -7,9 +8,7 @@ import { readingTime } from "@lib/utils";
 import BackToPrev from "@components/BackToPrev.astro";
 
 export async function getStaticPaths() {
-  const posts = (await getCollection("blog"))
-    .filter(post => !post.data.draft)
-    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  const posts = await getPosts();
   return posts.map((post) => ({
     params: { slug: post.slug },
     props: post,
@@ -21,7 +20,7 @@ const post = Astro.props;
 const { Content } = await post.render();
 ---
 
-<PageLayout title={post.data.title} description={post.data.description}>
+<PageLayout title={post.data.title} description={post.data.description} published={post.data.date}>
   <Container>
     <div class="animate">
       <BackToPrev href="/blog">
@@ -34,9 +33,9 @@ const { Content } = await post.render();
         <span class="text-accent/40">&bull;</span>
         {readingTime(post.body)}
       </div>
-      <div class="animate font-display text-2xl sm:text-3xl text-content-primary">
+      <h1 class="animate font-display text-2xl sm:text-3xl text-content-primary">
         {post.data.title}
-      </div>
+      </h1>
     </div>
     <article class="animate">
       <Content />

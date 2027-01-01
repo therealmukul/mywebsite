@@ -1,13 +1,12 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content";
+import { getPosts } from "@lib/publication";
+import type { CollectionEntry } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import ArrowCard from "@components/ArrowCard.astro";
 import { BLOG } from "@consts";
 
-const data = (await getCollection("blog"))
-  .filter(post => !post.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const data = await getPosts();
 
 type Acc = {
   [year: string]: CollectionEntry<"blog">[];
@@ -28,9 +27,9 @@ const years = Object.keys(posts).sort((a, b) => parseInt(b) - parseInt(a));
 <PageLayout title={BLOG.TITLE} description={BLOG.DESCRIPTION}>
   <Container>
     <div class="space-y-10">
-      <div class="animate font-display text-2xl text-content-primary">
+      <h1 class="animate font-display text-2xl text-content-primary">
         Writing
-      </div>
+      </h1>
       <div class="space-y-4">
         {years.map(year => (
           <section class="animate space-y-4">

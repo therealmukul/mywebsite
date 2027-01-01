@@ -1,30 +1,24 @@
 ---
-import { Image, getImage } from "astro:assets";
+import { Image } from "astro:assets";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import { PHOTOS } from "@consts";
-import { photos as rawPhotos } from "@lib/photos";
-
-// Pre-generate a 1600px-wide optimized variant for the lightbox
-const photos = await Promise.all(
-  rawPhotos.map(async (p) => {
-    const lightbox = await getImage({
-      src: p.src,
-      width: Math.min(1600, p.src.width),
-      format: "webp",
-      quality: 82,
-    });
-    return { ...p, caption: p.caption ?? "", lightboxSrc: lightbox.src };
-  })
-);
+import { photos } from "@lib/gallery";
+import { absolute, person } from "@lib/publication";
 ---
 
-<PageLayout title={PHOTOS.TITLE} description={PHOTOS.DESCRIPTION}>
+<PageLayout title={PHOTOS.TITLE} description={PHOTOS.DESCRIPTION} entity={{
+  "@type": "ImageGallery",
+  hasPart: photos.map(p => ({
+    "@type": "Photograph", creator: { "@id": person["@id"] },
+    image: absolute(p.lightboxSrc), name: p.caption || p.location || "Photograph",
+  })),
+}}>
   <Container>
     <div class="animate space-y-3">
-      <div class="font-display text-2xl text-content-primary">
+      <h1 class="font-display text-2xl text-content-primary">
         Photos
-      </div>
+      </h1>
       <p class="text-sm text-content-secondary max-w-prose">
         A loose collection of photos I have taken. Mostly with a Fujifilm X-T30 II, mostly while wandering.
       </p>

@@ -93,12 +93,12 @@ article {
   }
 }
 
-.animate {
+.animate.pending {
   @apply opacity-0 translate-y-3;
-  @apply transition-all duration-700 ease-out;
 }
 
 .animate.show {
+  @apply transition-all duration-700 ease-out;
   @apply opacity-100 translate-y-0;
 }
 
@@ -122,14 +122,14 @@ html.scrolled #back-to-top {
 }
 
 .accent-line {
-  width: 0;
+  width: 40px;
   height: 1px;
   background-color: var(--color-accent);
   transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.accent-line.show {
-  width: 40px;
+.accent-line.pending:not(.show) {
+  width: 0;
 }
 
 /* ── Polaroid (homepage photo rotator) ─────────────────────────────────── */

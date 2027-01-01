@@ -8,6 +8,8 @@ import { SITE } from "@consts";
 type Props = {
   title: string;
   description: string;
+  published?: Date;
+  entity?: object;
 };
 
 const { title, description } = Astro.props;
@@ -16,7 +18,7 @@ const { title, description } = Astro.props;
 <!doctype html>
 <html lang="en">
   <head>
-    <Head title={`${title} | ${SITE.NAME}`} description={description} />
+    <Head title={`${title} | ${SITE.NAME}`} description={description} published={Astro.props.published} entity={Astro.props.entity} />
     <PostHog />
   </head>
   <body>

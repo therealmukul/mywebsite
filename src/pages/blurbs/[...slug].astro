@@ -14,7 +14,8 @@ type Props = Blurb;
 const blurb = Astro.props;
 ---
 
-<PageLayout title={`Blurb — ${formatBlurbDate(blurb.data.date)}`} description={blurbExcerpt(blurb.body)}>
+<PageLayout title={`Blurb — ${formatBlurbDate(blurb.data.date)}`} description={blurbExcerpt(blurb.body)} published={blurb.data.date}>
+  <h1 class="sr-only">Blurb — {formatBlurbDate(blurb.data.date)}</h1>
   <Container>
     <div class="animate">
       <BackToPrev href="/blurbs">Back to blurbs</BackToPrev>
