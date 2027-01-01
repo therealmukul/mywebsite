@@ -40,8 +40,9 @@ const uniqueWork = allwork.filter((entry, i, arr) =>
           <div class="animate accent-line mt-4"></div>
         </div>
         <div class="space-y-4">
-          <p class="animate font-mono text-sm text-content-muted tracking-tight">
-            Staff Machine Learning Scientist — Etsy — NYC
+          <p class="animate flex items-center gap-2 font-mono text-sm text-content-muted tracking-tight">
+            <span class="location-beacon relative size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+            <span class="sr-only">Current location:</span> NYC
           </p>
           <article>
             <p class="animate text-base leading-relaxed">
@@ -322,3 +323,21 @@ const uniqueWork = allwork.filter((entry, i, arr) =>
   document.addEventListener('astro:after-swap', initHomepage);
 </script>
 </PageLayout>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .location-beacon::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--color-accent);
+      border-radius: inherit;
+      animation: location-pulse 2.8s ease-out infinite;
+    }
+
+    @keyframes location-pulse {
+      from { opacity: 0.55; }
+      75%, to { transform: scale(2.6); opacity: 0; }
+    }
+  }
+</style>
