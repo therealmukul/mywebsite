@@ -155,6 +155,7 @@ async function readExif(filename: string): Promise<ExifFields> {
 }
 
 type RawPhoto = {
+  monthYear?: string; // Confirmed capture month for photos without EXIF
   src: ImageMetadata;
   file?: string; // Omit for undated images without EXIF to avoid the mtime fallback.
   caption?: string;
@@ -195,15 +196,15 @@ const rawPhotos: RawPhoto[] = [
   { src: p26, file: "DSCF6665.jpg" },
   { src: p27, file: "DSCF7026.jpg" },
   { src: p28, file: "DSCF7072.jpg" },
-  { src: empireState, alt: "Empire State Building above rooftops beneath gray clouds" },
+  { src: empireState, monthYear: "aug 2025", alt: "Empire State Building above rooftops beneath gray clouds" },
 ];
 
 export const photos: Photo[] = await Promise.all(
-  rawPhotos.map(async ({ src, file, caption, alt, location }) => ({
+  rawPhotos.map(async ({ src, file, monthYear, caption, alt, location }) => ({
     src,
     caption,
     alt,
     location,
-    ...(file ? await readExif(file) : { date: "" }),
+    ...(file ? await readExif(file) : { date: monthYear ?? "" }),
   })),
 );
