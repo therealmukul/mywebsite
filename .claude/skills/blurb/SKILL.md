@@ -16,6 +16,10 @@ Before anything else, read the voice profile at `~/.claude/blurb-voice.md`. It's
 - **On Mukul's computer:** ask whether to start a new profile there. Don't create one silently.
 - **In a cloud session or on another machine:** the profile isn't reachable. Do the grammar check without it, and tell Mukul that the profile wasn't used or updated this time. If Mukul's computer can be attached to the session, offer that instead. Never create, copy, or commit the profile inside the repo.
 
+## 0b. Start from the latest `main`
+
+Follow step 1 of the `update-site` skill (`.claude/skills/update-site/SKILL.md`) so the blurb is built on what's live and doesn't land in an already-merged or unrelated PR.
+
 ## 1. Get the text
 
 The blurb is whatever the user wrote after `/blurb`, or the thought they asked you to post. **Publish their words, not yours.** Don't rewrite, expand, or "improve" the text. If they ask you to draft or tighten it, show the draft and wait for their OK before publishing.
@@ -30,9 +34,10 @@ Read the text for grammar and spelling before you create the file, commit, or op
 - a clearly missing small word ("better act" → "better to act")
 - subject–verb agreement ("urgency and agency is" → "are")
 - doubled words, and stray or missing punctuation that changes how a sentence reads
+- capitalization and end punctuation: a capital letter at the start and a full stop at the end, even for a one-line blurb (Mukul asked for this on 2026-12-16; they can still decline it per blurb)
 
 **What not to touch:**
-- the user's voice and style: casual phrasing, hedges ("I suppose"), sentence length and rhythm, word choice, and any lowercase or informal style that is deliberate
+- the user's voice and style: casual phrasing, hedges ("I suppose"), sentence length and rhythm, and word choice
 - the structure, the order of ideas, or the argument itself; don't cut, merge, or reorder sentences
 - anything that is a style preference rather than an error (e.g. "right now", "increasingly becoming"); leave it alone, even if you would write it differently
 - links, markdown, `#tags`, names, and technical terms
