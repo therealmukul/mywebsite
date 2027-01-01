@@ -37,6 +37,7 @@ export type Photo = {
   src: ImageMetadata;
   /** Optional human caption shown next to the date (e.g. "Aegean sunset") */
   caption?: string;
+  alt?: string;
   /** Optional hand-tagged location (e.g. "Santorini, GR") — EXIF GPS is not present on these files */
   location?: string;
   /** Short date label, derived from EXIF DateTimeOriginal (with mtime fallback) */
@@ -157,6 +158,7 @@ type RawPhoto = {
   src: ImageMetadata;
   file?: string; // Omit for undated images without EXIF to avoid the mtime fallback.
   caption?: string;
+  alt?: string;
   location?: string;
 };
 
@@ -193,13 +195,14 @@ const rawPhotos: RawPhoto[] = [
   { src: p26, file: "DSCF6665.jpg" },
   { src: p27, file: "DSCF7026.jpg" },
   { src: p28, file: "DSCF7072.jpg" },
-  { src: empireState, caption: "Empire State Building in golden light", location: "NYC" },
+  { src: empireState, alt: "Empire State Building above rooftops beneath gray clouds" },
 ];
 
 export const photos: Photo[] = await Promise.all(
-  rawPhotos.map(async ({ src, file, caption, location }) => ({
+  rawPhotos.map(async ({ src, file, caption, alt, location }) => ({
     src,
     caption,
+    alt,
     location,
     ...(file ? await readExif(file) : { date: "" }),
   })),

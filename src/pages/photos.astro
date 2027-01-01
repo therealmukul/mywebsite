@@ -41,12 +41,12 @@ import { absolute, person } from "@lib/publication";
             data-photo-aperture={p.aperture}
             data-photo-shutter={p.shutter}
             data-photo-iso={p.iso}
-            aria-label={p.caption ? `Open photo: ${p.caption}` : "Open photo"}
+            aria-label={p.alt || p.caption ? `Open photo: ${p.alt || p.caption}` : "Open photo"}
           >
             <div class="photo-frame overflow-hidden rounded-sm bg-[var(--bg-secondary)]">
               <Image
                 src={p.src}
-                alt={p.caption || p.location || "Photograph"}
+                alt={p.alt || p.caption || p.location || "Photograph"}
                 widths={[600, 900, 1200]}
                 sizes="(max-width: 768px) 100vw, 600px"
                 loading="lazy"
@@ -312,7 +312,7 @@ import { absolute, person } from "@lib/publication";
         current = i;
         var d = items[i].dataset;
         lightboxImg.src = d.photoSrc || "";
-        lightboxImg.alt = d.photoCaption || d.photoLocation || "Photograph";
+        lightboxImg.alt = items[i].querySelector("img")?.alt || d.photoCaption || d.photoLocation || "Photograph";
 
         // Top line: the "what" — caption, location, date
         if (captionMain) {
