@@ -155,9 +155,9 @@ async function readExif(filename: string): Promise<ExifFields> {
 }
 
 type RawPhoto = {
-  monthYear?: string; // Confirmed capture month for photos without EXIF
+  metadata?: ExifFields; // Owner-supplied display values for exports without EXIF
   src: ImageMetadata;
-  file?: string; // Omit for undated images without EXIF to avoid the mtime fallback.
+  file?: string; // Only read EXIF and file timestamps when a filename is supplied.
   caption?: string;
   alt?: string;
   location?: string;
@@ -196,15 +196,27 @@ const rawPhotos: RawPhoto[] = [
   { src: p26, file: "DSCF6665.jpg" },
   { src: p27, file: "DSCF7026.jpg" },
   { src: p28, file: "DSCF7072.jpg" },
-  { src: empireState, monthYear: "aug 2025", alt: "Empire State Building above rooftops beneath gray clouds" },
+  {
+    src: empireState,
+    alt: "Empire State Building above rooftops beneath gray clouds",
+    metadata: {
+      date: "aug 2025",
+      camera: "Apple iPhone 14 Pro",
+      lens: "Telephoto Camera",
+      focalLength: "77mm",
+      aperture: "f/2.8",
+      shutter: "1/99s",
+      iso: "ISO 32",
+    },
+  },
 ];
 
 export const photos: Photo[] = await Promise.all(
-  rawPhotos.map(async ({ src, file, monthYear, caption, alt, location }) => ({
+  rawPhotos.map(async ({ src, file, metadata, caption, alt, location }) => ({
     src,
     caption,
     alt,
     location,
-    ...(file ? await readExif(file) : { date: monthYear ?? "" }),
+    ...(metadata ?? (file ? await readExif(file) : { date: "" })),
   })),
 );
