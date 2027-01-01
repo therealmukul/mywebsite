@@ -16,4 +16,5 @@ export const books = [
   { title: "Fast Food Nation", author: "Schlosser" },
   { title: "Why Nations Fail", author: "Acemoglu" },
   { title: "How Fascism Works", author: "Stanley" },
+  { title: "The Death of Ivan Ilyich", author: "Tolstoy" },
 ];
