@@ -1,12 +1,11 @@
 ---
-import { getCollection } from "astro:content";
+import { getWork } from "@lib/publication";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import { dateRange } from "@lib/utils";
 import { WORK } from "@consts";
 
-const collection = (await getCollection("work"))
-  .sort((a, b) => new Date(b.data.dateStart).valueOf() - new Date(a.data.dateStart).valueOf());
+const collection = await getWork();
 
 const work = await Promise.all(
   collection.map(async (item) => {
@@ -51,10 +50,10 @@ const groupYears = grouped.map(g => {
   <Container>
     <div class="space-y-10">
       <div class="animate flex items-baseline justify-between">
-        <div class="font-display text-2xl text-content-primary">
+        <h1 class="font-display text-2xl text-content-primary">
           Work
-        </div>
-        <button id="toggle-all" class="font-mono text-xs text-content-muted hover:text-accent transition-colors duration-300">
+        </h1>
+        <button hidden id="toggle-all" class="font-mono text-xs text-content-muted hover:text-accent transition-colors duration-300">
           expand all
         </button>
       </div>
@@ -83,7 +82,7 @@ const groupYears = grouped.map(g => {
               <div
                 class="flex items-center gap-4 relative z-10 cursor-pointer rounded-lg -mx-2 px-2 py-1 hover:bg-[var(--bg-secondary)] transition-colors duration-200 timeline-toggle"
                 role="button"
-                aria-expanded="false"
+                aria-expanded="true"
                 aria-controls={entryId}
                 data-toggle-roles
               >
@@ -125,8 +124,8 @@ const groupYears = grouped.map(g => {
                 </svg>
               </div>
 
-              {/* Roles - collapsed by default */}
-              <div id={entryId} class="ml-[19px] pl-[37px] border-l border-transparent role-details" data-expanded="false">
+              {/* Open until the interactive timeline initializes. */}
+              <div id={entryId} class="ml-[19px] pl-[37px] border-l border-transparent role-details" data-expanded="true">
                 {isSingle ? (
                   <div class="pt-1 pb-4 role-content">
                     <div class="text-sm font-medium text-content-primary role-title-expanded">
@@ -245,10 +244,27 @@ const groupYears = grouped.map(g => {
     max-height: 2000px;
     transition: max-height 0.4s ease;
   }
+  /* Without script, even a long role description must fit. */
+  #toggle-all[hidden] {
+    display: none;
+  }
+  :global(body:has(#toggle-all[hidden])) :is(.role-content, .role-description, .role-title-expanded) {
+    max-height: none;
+  }
 </style>
 
 <script is:inline>
   (function() {
+    function initTimeline() {
+      var button = document.getElementById('toggle-all');
+      if (!button || !button.hidden) return;
+      button.hidden = false;
+      document.querySelectorAll('.role-details').forEach(d => d.dataset.expanded = 'false');
+      document.querySelectorAll('[data-toggle-roles]').forEach(h => h.setAttribute('aria-expanded', 'false'));
+    }
+    initTimeline();
+    document.addEventListener('astro:after-swap', initTimeline);
+
     function areAllExpanded() {
       var details = document.querySelectorAll('.role-details');
       if (!details.length) return false;

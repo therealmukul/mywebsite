@@ -53,7 +53,7 @@ fi
 #    true delta and this pass also prunes stale remote files (old hashes, the
 #    leftover zip, stray dev artifacts, removed pages).
 #
-#  Pass 2 (pages): re-upload every *.html unconditionally (default time compare;
+#  Pass 2 (pages): re-upload HTML and machine-readable files unconditionally (default time compare;
 #    post-build mtimes always differ). HTML is tiny (<1MB total) and this guards
 #    the case size-only misses — a page whose referenced asset hash changed but
 #    whose byte-length stayed identical (hash strings are equal length).
@@ -77,9 +77,9 @@ mirror -R --delete ${COMPARE} --parallel=4 --verbose \
   --exclude-glob .DS_Store \
   --exclude '^pacific-65/play(/|$)' \
   ./dist/ '/${FTP_REMOTE_DIR}/';
-echo '-- pass 2: refresh all HTML pages --';
+echo '-- pass 2: refresh pages and public data --';
 mirror -R --parallel=4 --verbose \
-  -I '*.html' \
+  -I '*.html' -I '*.md' -I '*.json' -I '*.txt' -I '*.xml' \
   --exclude '^pacific-65/play(/|$)' \
   ./dist/ '/${FTP_REMOTE_DIR}/';
 bye

@@ -18,9 +18,9 @@ const { entry } = Astro.props;
     <div class="text-sm text-content-secondary mt-0.5">
       {entry.data.description}
     </div>
-    <div class="font-mono text-xs text-content-muted mt-1.5">
+    <time datetime={entry.data.date.toISOString()} class="font-mono text-xs text-content-muted mt-1.5">
       {formatDate(entry.data.date)}
-    </div>
+    </time>
   </div>
   <svg
     xmlns="http://www.w3.org/2000/svg"

@@ -1,5 +1,5 @@
 ---
-import { getCollection } from "astro:content";
+import { getPosts, getWork, profile } from "@lib/publication";
 import Container from "@components/Container.astro";
 import PageLayout from "@layouts/PageLayout.astro";
 import ArrowCard from "@components/ArrowCard.astro";
@@ -11,15 +11,11 @@ import { press } from "@lib/press";
 import { getBlurbs } from "@lib/blurbs";
 import BlurbCard from "@components/BlurbCard.astro";
 
-const blog = (await getCollection("blog"))
-  .filter(post => !post.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0,SITE.NUM_POSTS_ON_HOMEPAGE);
+const blog = (await getPosts()).slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
 
 const recentBlurbs = (await getBlurbs()).slice(0, SITE.NUM_BLURBS_ON_HOMEPAGE);
 
-const allwork = (await getCollection("work"))
-  .sort((a, b) => new Date(b.data.dateStart).valueOf() - new Date(a.data.dateStart).valueOf());
+const allwork = await getWork();
 
 const homepageCompanies = ["Etsy", "Writer", "Shopify", "HubSpot"];
 const uniqueWork = allwork.filter((entry, i, arr) =>
@@ -42,15 +38,12 @@ const uniqueWork = allwork.filter((entry, i, arr) =>
         <div class="space-y-4">
           <p class="animate flex items-center gap-2 font-mono text-sm text-content-muted tracking-tight">
             <span class="location-beacon relative size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
-            <span class="sr-only">Current location:</span> NYC
+            <span class="sr-only">Current location:</span> {profile.location}
           </p>
           <article>
-            <p class="animate text-base leading-relaxed">
-              I like finding and solving meaningful non-trivial problems at the intersection of research and application. I love building things from zero to one and care deeply about the societal impact of my work.
-            </p>
-            <p class="animate text-base leading-relaxed">
-              Outside of work, I read quite a bit, write when the mood strikes, and have a weakness for anything with an engine. I am slowly — very slowly — working towards my pilot's license.
-            </p>
+            {profile.bio.map(paragraph => (
+              <p class="animate text-base leading-relaxed">{paragraph}</p>
+            ))}
           </article>
         </div>
       </div>
@@ -182,32 +175,17 @@ const uniqueWork = allwork.filter((entry, i, arr) =>
           Where I studied
         </h2>
         <ul class="flex flex-col space-y-4">
-          <li class="flex gap-3 items-center">
-            <div class="w-8 h-8 rounded-lg bg-[var(--bg-secondary)] flex items-center justify-center shrink-0">
-              <img src="/work/gatech.png" alt="Georgia Institute of Technology" class="w-5 h-5 object-contain" />
-            </div>
-            <div>
-              <div class="text-sm text-content-primary">
-                Georgia Institute of Technology
+          {profile.education.map(({ school, degree, icon }) => (
+            <li class="flex gap-3 items-center">
+              <div class="w-8 h-8 rounded-lg bg-[var(--bg-secondary)] flex items-center justify-center shrink-0">
+                <img src={icon} alt={school} class="w-5 h-5 object-contain" />
               </div>
-              <div class="font-mono text-xs text-content-muted">
-                MS Computer Science — Machine Learning
+              <div>
+                <div class="text-sm text-content-primary">{school}</div>
+                <div class="font-mono text-xs text-content-muted">{degree}</div>
               </div>
-            </div>
-          </li>
-          <li class="flex gap-3 items-center">
-            <div class="w-8 h-8 rounded-lg bg-[var(--bg-secondary)] flex items-center justify-center shrink-0">
-              <img src="/work/rpi.png" alt="Rensselaer Polytechnic Institute" class="w-5 h-5 object-contain" />
-            </div>
-            <div>
-              <div class="text-sm text-content-primary">
-                Rensselaer Polytechnic Institute
-              </div>
-              <div class="font-mono text-xs text-content-muted">
-                BS Computer Science — Minor in Business
-              </div>
-            </div>
-          </li>
+            </li>
+          ))}
         </ul>
       </section>
 
