@@ -31,6 +31,7 @@ import p25 from "@assets/photos/DSCF6560.jpg";
 import p26 from "@assets/photos/DSCF6665.jpg";
 import p27 from "@assets/photos/DSCF7026.jpg";
 import p28 from "@assets/photos/DSCF7072.jpg";
+import empireState from "@assets/photos/empire-state-building.jpg";
 
 export type Photo = {
   src: ImageMetadata;
@@ -154,7 +155,7 @@ async function readExif(filename: string): Promise<ExifFields> {
 
 type RawPhoto = {
   src: ImageMetadata;
-  file: string;
+  file?: string; // Omit for undated images without EXIF to avoid the mtime fallback.
   caption?: string;
   location?: string;
 };
@@ -192,6 +193,7 @@ const rawPhotos: RawPhoto[] = [
   { src: p26, file: "DSCF6665.jpg" },
   { src: p27, file: "DSCF7026.jpg" },
   { src: p28, file: "DSCF7072.jpg" },
+  { src: empireState, caption: "Empire State Building in golden light", location: "NYC" },
 ];
 
 export const photos: Photo[] = await Promise.all(
@@ -199,6 +201,6 @@ export const photos: Photo[] = await Promise.all(
     src,
     caption,
     location,
-    ...(await readExif(file)),
+    ...(file ? await readExif(file) : { date: "" }),
   })),
 );

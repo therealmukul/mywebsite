@@ -63,7 +63,7 @@ import { absolute, person } from "@lib/publication";
                 <span></span>
               )}
               <span class="font-mono text-xs text-content-muted shrink-0 truncate max-w-[60%]">
-                {p.location ? `${p.location} · ${p.date}` : p.date}
+                {[p.location, p.date].filter(Boolean).join(" · ")}
               </span>
             </div>
           </button>
